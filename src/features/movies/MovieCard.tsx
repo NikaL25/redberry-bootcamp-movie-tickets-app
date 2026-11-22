@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Movie } from '@/types/models'
 import { formatGel } from '@/utils/formatters'
+import { posterUrl } from '@/utils/imageUrls'
 
 export function MovieCard({ movie }: { movie: Movie }) {
   const genre = movie.genres[0]?.name ?? movie.kind
@@ -9,15 +10,11 @@ export function MovieCard({ movie }: { movie: Movie }) {
       <Link to={`/movies/${movie.slug}`} className="block">
         {/* Постер 4:5 */}
         <div className="relative mb-3 aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#0a0f18]">
-          {movie.posterUrl ? (
-            <img
-              src={movie.posterUrl}
-              alt={`${movie.title} poster`}
-              className="h-[full] w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <div className="h-full w-full bg-gradient-to-br from-[#1b2332] to-[#0a0f18]" />
-          )}
+          <img
+            src={posterUrl(movie.posterUrl)}
+            alt={`${movie.title} poster`}
+            className="h-[full] w-full object-cover transition duration-300 group-hover:scale-105"
+          />
         </div>
 
         <div className="px-1">

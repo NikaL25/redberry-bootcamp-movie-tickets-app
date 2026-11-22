@@ -5,6 +5,7 @@ import { useState } from 'react'
 import type { Movie } from '@/types/models'
 import { useMovie } from '@/features/movies/moviesQueries'
 import { formatRuntime } from '@/utils/formatters'
+import { backdropUrl } from '@/utils/imageUrls'
 
 const BADGE_LIGHT =
   'inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.08] px-3 py-0.5 text-[11px] font-medium text-white/80 backdrop-blur-md'
@@ -28,7 +29,7 @@ export function HeroCarousel({ movies }: { movies: Movie[] }) {
   const activeIndex = Math.min(slide, movies.length - 1)
   const movie = movies[activeIndex]
 
-  const backdrop = movie.backdropUrl ?? movie.posterUrl ?? ''
+  const backdrop = backdropUrl(movie.backdropUrl ?? movie.posterUrl ?? null)
 
   /*
    * /movies/featured возвращает Movie,

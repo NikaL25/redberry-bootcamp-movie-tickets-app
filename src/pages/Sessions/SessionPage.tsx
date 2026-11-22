@@ -7,6 +7,7 @@ import { EmptyState, ErrorBanner, Spinner } from '@/components/feedback/Status'
 import { useMovie } from '@/features/movies/moviesQueries'
 import { useFilterOptions, useSessions } from '@/features/sessions/sessionsQueries'
 import { useAuth } from '@/features/auth/useAuth'
+import { posterUrl, backdropUrl } from '@/utils/imageUrls'
 import { useDebounce } from '@/hooks/useDebounce'
 import { useUrlFilters } from '@/features/sessions/useUrlFilters'
 
@@ -37,18 +38,16 @@ function Hero({ movie, details }: { movie: Movie | undefined; details: MovieDeta
 
   return (
     <section className="relative isolate min-h-[380px] overflow-hidden bg-[#101827] text-white md:min-h-[500px]">
-      {image ? <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" /> : null}
+      <img src={backdropUrl(image ?? null)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#090d17]/95 via-[#090d17]/75 to-[#090d17]/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#090d17] via-transparent to-[#090d17]/30" />
 
       <div className="mx-auto flex min-h-[380px] w-full max-w-[1980px] items-end gap-7 px-8 pb-10 pt-28 md:min-h-[500px] md:gap-10 md:pb-14">
-        {movie?.posterUrl ? (
-          <img
-            src={movie.posterUrl}
-            alt={`${movie.title} poster`}
-            className="hidden h-[310px] w-[210px] shrink-0 rounded-xl object-cover shadow-2xl shadow-black/40 md:block"
-          />
-        ) : null}
+        <img
+          src={posterUrl(movie?.posterUrl ?? null)}
+          alt={`${movie.title} poster`}
+          className="hidden h-[310px] w-[210px] shrink-0 rounded-xl object-cover shadow-2xl shadow-black/40 md:block"
+        />
 
         <div className="max-w-3xl">
           {movie ? (
@@ -467,15 +466,13 @@ function SessionResults({
             {groups.map((group) => (
               <article key={group.movie.id} className="space-y-3.5">
                 <div className="flex items-center gap-3.5">
-                  {group.movie.posterUrl ? (
                     <Link to={`/movies/${group.movie.slug}`} aria-label={`View ${group.movie.title}`} className="shrink-0">
                       <img
-                        src={group.movie.posterUrl}
+                        src={posterUrl(group.movie.posterUrl ?? null)}
                         alt={`${group.movie.title} poster`}
                         className="h-[80px] w-[56px] rounded-md border border-[#1e2437] object-cover shadow"
                       />
                     </Link>
-                  ) : null}
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">

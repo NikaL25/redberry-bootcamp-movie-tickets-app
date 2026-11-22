@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { Movie } from '@/types/models'
 import { formatInCinemas } from '@/utils/formatters'
+import { posterUrl } from '@/utils/imageUrls'
 import { useAuth } from '@/features/auth/useAuth'
 import { openAuthModal, setReplay } from '@/features/auth/authSlice'
 import { notifyMovie } from './moviesApi'
@@ -43,13 +44,11 @@ export function ComingSoonCard({ movie }: { movie: Movie }) {
         onClick={() => navigate(`/movies/${movie.slug}`)}
         className="box-border block h-[136px] w-[220px] min-w-[220px] max-w-[220px] shrink-0 cursor-pointer overflow-hidden rounded-xl border-0 bg-[#0a0f18] p-0"
       >
-        {movie.backdropUrl || movie.posterUrl ? (
-          <img
-            src={movie.backdropUrl ?? movie.posterUrl ?? ''}
-            alt=""
-            className="block h-[136px] w-[220px] min-w-[220px] max-w-[220px] object-cover"
-          />
-        ) : null}
+        <img
+          src={posterUrl(movie.backdropUrl ?? movie.posterUrl ?? null)}
+          alt=""
+          className="block h-[136px] w-[220px] min-w-[220px] max-w-[220px] object-cover"
+        />
       </button>
 
       {/* Правая часть: оставшиеся 201px */}
