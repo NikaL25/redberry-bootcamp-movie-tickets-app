@@ -1044,6 +1044,8 @@ function CheckoutStep({ session }: { session: SessionInfo }) {
     }
 
     if (pay.isPending || seconds <= 0) {
+      dispatch(setBanner('Your seat hold has expired. Please select seats again.'))
+      dispatch(expireHold())
       return
     }
 
