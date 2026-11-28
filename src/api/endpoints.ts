@@ -1,4 +1,4 @@
-export const API_BASE_URL =
+export const API_BASE_URL = "https://redberry-movie-tickets-api.onrender.com/api"
 import.meta.env.VITE_API_BASE_URL ?? 'https://redberry-movie-tickets-api.onrender.com/api'
 
 export const endpoints = {
