@@ -45,7 +45,7 @@ function Hero({ movie, details }: { movie: Movie | undefined; details: MovieDeta
       <div className="mx-auto flex min-h-[380px] w-full max-w-[1980px] items-end gap-7 px-8 pb-10 pt-28 md:min-h-[500px] md:gap-10 md:pb-14">
         <img
           src={posterUrl(movie?.posterUrl ?? null)}
-          alt={`${movie.title} poster`}
+          alt={movie ? `${movie.title} poster` : 'Movie poster'}
           className="hidden h-[310px] w-[210px] shrink-0 rounded-xl object-cover shadow-2xl shadow-black/40 md:block"
         />
 
