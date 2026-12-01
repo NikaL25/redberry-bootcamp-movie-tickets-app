@@ -88,7 +88,7 @@ src/
 
 Live demo is deployed at:
 
-**https://redberry-bootcamp-movie-tickets-app.vercel.app/**
+**https://redberry-bootcamp-movie-tickets-bfap4t8rq.vercel.app/**
 
 Feel free to explore the features, browse movies, and try the booking flow.
 
